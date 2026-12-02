@@ -1,5 +1,6 @@
 
 
+
 name: Build Unity Ads Manager APK
 
 on:
@@ -23,12 +24,12 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-  uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK
         run: |
-          sdkmanager "platforms;android-35"
-          sdkmanager "build-tools;35.0.0"
+          sdkmanager --install "platforms;android-35"
+          sdkmanager --install "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -43,12 +44,4 @@ jobs:
         with:
           name: Unity-Ads-Manager-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
-        
-
-      
-      
-          
-
-
-
+          if-no-files-found: error
